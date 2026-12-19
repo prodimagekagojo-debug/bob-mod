@@ -1,55 +1,90 @@
-cGx1Z2lucyB7CiAgICBpZCAnZWNsaXBzZScKICAgIGlkICdpZGVhJwogICAg
-aWQgJ21hdmVuLXB1Ymxpc2gnCiAgICBpZCAnbmV0Lm1pbmVjcmFmdGZvcmdl
-LmdyYWRsZScgdmVyc2lvbiAnWzYuMCw2LjIpJwp9Cgp2ZXJzaW9uID0gbW9k
-X3ZlcnNpb24KZ3JvdXAgPSBtb2RfZ3JvdXBfaWQKCmJhc2UgewogICAgYXJj
-aGl2ZXNOYW1lID0gbW9kX2lkCn0KCmphdmEudG9vbGNoYWluLmxhbmd1YWdl
-VmVyc2lvbiA9IEphdmFMYW5ndWFnZVZlcnNpb24ub2YoMTcpCgptaW5lY3Jh
-ZnQgewogICAgbWFwcGluZ3MgY2hhbm5lbDogbWFwcGluZ19jaGFubmVsLCB2
-ZXJzaW9uOiBtYXBwaW5nX3ZlcnNpb24KICAgIGNvcHlJZGVSZXNvdXJjZXMg
-PSB0cnVlCgogICAgcnVucyB7CiAgICAgICAgY29uZmlndXJlRWFjaCB7CiAg
-ICAgICAgICAgIHdvcmtpbmdEaXJlY3RvcnkgcHJvamVjdC5maWxlKCdydW4n
-KQogICAgICAgICAgICBwcm9wZXJ0eSAnZm9yZ2UubG9nZ2luZy5tYXJrZXJz
-JywgJ1JFR0lTVFJJRVMnCiAgICAgICAgICAgIHByb3BlcnR5ICdmb3JnZS5s
-b2dnaW5nLmNvbnNvbGUubGV2ZWwnLCAnZGVidWcnCiAgICAgICAgICAgIG1v
-ZHMgewogICAgICAgICAgICAgICAgIiR7bW9kX2lkfSIgewogICAgICAgICAg
-ICAgICAgICAgIHNvdXJjZSBzb3VyY2VTZXRzLm1haW4KICAgICAgICAgICAg
-ICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBjbGllbnQg
-ewogICAgICAgIH0KICAgICAgICBzZXJ2ZXIgewogICAgICAgICAgICBhcmdz
-ICctLW5vZ3VpJwogICAgICAgIH0KICAgIH0KfQoKc291cmNlU2V0cy5tYWlu
-LnJlc291cmNlcyB7IHNyY0RpciAnc3JjL2dlbmVyYXRlZC9yZXNvdXJjZXMn
-IH0KCnJlcG9zaXRvcmllcyB7Cn0KCmRlcGVuZGVuY2llcyB7CiAgICBtaW5l
-Y3JhZnQgIm5ldC5taW5lY3JhZnRmb3JnZTpmb3JnZToke21pbmVjcmFmdF92
-ZXJzaW9ufS0ke2ZvcmdlX3ZlcnNpb259Igp9Cgp0YXNrcy5yZWdpc3Rlcign
-Z2VuVGV4dHVyZXMnLCBFeGVjKSB7CiAgICBjb21tYW5kTGluZSAncHl0aG9u
-MycsICIke3Byb2plY3REaXJ9L3Rvb2xzL2dlbl90ZXh0dXJlcy5weSIKfQoK
-dGFza3MubmFtZWQoJ3Byb2Nlc3NSZXNvdXJjZXMnLCBQcm9jZXNzUmVzb3Vy
-Y2VzKS5jb25maWd1cmUgewogICAgZGVwZW5kc09uICdnZW5UZXh0dXJlcycK
-ICAgIGRlZiByZXBsYWNlUHJvcGVydGllcyA9IFsKICAgICAgICAgICAgbWlu
-ZWNyYWZ0X3ZlcnNpb24gICAgICA6IG1pbmVjcmFmdF92ZXJzaW9uLAogICAg
-ICAgICAgICBtaW5lY3JhZnRfdmVyc2lvbl9yYW5nZTogbWluZWNyYWZ0X3Zl
-cnNpb25fcmFuZ2UsCiAgICAgICAgICAgIGZvcmdlX3ZlcnNpb24gICAgICAg
-ICAgOiBmb3JnZV92ZXJzaW9uLAogICAgICAgICAgICBmb3JnZV92ZXJzaW9u
-X3JhbmdlICAgIDogZm9yZ2VfdmVyc2lvbl9yYW5nZSwKICAgICAgICAgICAg
-bG9hZGVyX3ZlcnNpb25fcmFuZ2UgICA6IGxvYWRlcl92ZXJzaW9uX3Jhbmdl
-LAogICAgICAgICAgICBtb2RfaWQgICAgICAgICAgICAgICAgIDogbW9kX2lk
-LAogICAgICAgICAgICBtb2RfbmFtZSAgICAgICAgICAgICAgIDogbW9kX25h
-bWUsCiAgICAgICAgICAgIG1vZF9saWNlbnNlICAgICAgICAgICAgOiBtb2Rf
-bGljZW5zZSwKICAgICAgICAgICAgbW9kX3ZlcnNpb24gICAgICAgICAgICA6
-IG1vZF92ZXJzaW9uLAogICAgICAgICAgICBtb2RfYXV0aG9ycyAgICAgICAg
-ICAgIDogbW9kX2F1dGhvcnMsCiAgICAgICAgICAgIG1vZF9kZXNjcmlwdGlv
-biAgICAgICAgOiBtb2RfZGVzY3JpcHRpb24KICAgIF0KICAgIGlucHV0cy5w
-cm9wZXJ0aWVzIHJlcGxhY2VQcm9wZXJ0aWVzCiAgICBmaWxlc01hdGNoaW5n
-KFsnTUVUQS1JTkYvbW9kcy50b21sJ10pIHsKICAgICAgICBleHBhbmQgcmVw
-bGFjZVByb3BlcnRpZXMKICAgIH0KfQoKdGFza3MubmFtZWQoJ2phcicsIEph
-cikuY29uZmlndXJlIHsKICAgIG1hbmlmZXN0IHsKICAgICAgICBhdHRyaWJ1
-dGVzKFsKICAgICAgICAgICAgICAgICdTcGVjaWZpY2F0aW9uLVRpdGxlJyAg
-ICAgOiBtb2RfaWQsCiAgICAgICAgICAgICAgICAnU3BlY2lmaWNhdGlvbi1W
-ZW5kb3InICAgIDogbW9kX2F1dGhvcnMsCiAgICAgICAgICAgICAgICAnU3Bl
-Y2lmaWNhdGlvbi1WZXJzaW9uJyAgIDogJzEnLAogICAgICAgICAgICAgICAg
-J0ltcGxlbWVudGF0aW9uLVRpdGxlJyAgICA6IHByb2plY3QubmFtZSwKICAg
-ICAgICAgICAgICAgICdJbXBsZW1lbnRhdGlvbi1WZXJzaW9uJyAgOiBwcm9q
-ZWN0Lmphci5hcmNoaXZlVmVyc2lvbiwKICAgICAgICAgICAgICAgICdJbXBs
-ZW1lbnRhdGlvbi1WZW5kb3InICAgOiBtb2RfYXV0aG9ycwogICAgICAgIF0p
-CiAgICB9CiAgICBmaW5hbGl6ZWRCeSAncmVvYmZKYXInCn0KCnRhc2tzLndp
-dGhUeXBlKEphdmFDb21waWxlKS5jb25maWd1cmVFYWNoIHsKICAgIG9wdGlv
-bnMuZW5jb2RpbmcgPSAnVVRGLTgnCn0K
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {
+        }
+        server {
+            args '--nogui'
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+repositories {
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.register('genTextures', Exec) {
+    commandLine 'python3', "${projectDir}/tools/gen_textures.py"
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    dependsOn 'genTextures'
+    def replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            forge_version          : forge_version,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
