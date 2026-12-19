@@ -1,0 +1,8 @@
+/.gradle/
+/build/
+/run/
+/src/generated/
+/.idea/
+*.iml
+/eclipse/
+/bin/
