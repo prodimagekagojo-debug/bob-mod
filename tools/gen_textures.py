@@ -105,6 +105,11 @@ def deco_wise(px):
     fill(px, 7, 15, 4, 6, (242, 242, 248))
 
 
+def deco_farmer(px):
+    fill(px, 2, 0, 8, 2, (90, 130, 60))
+    fill(px, 24, 13, 2, 4, (120, 90, 50))
+
+
 def deco_box(px):
     fill(px, 8, 9, 2, 6, (215, 195, 145))
     fill(px, 6, 17, 6, 1, (120, 85, 45))
@@ -121,6 +126,7 @@ chicken('hera', (14, 14, 18), (6, 6, 8), beak=(40, 40, 46), wattle=(20, 20, 24),
 chicken('ripper', (62, 62, 68), (35, 35, 40), beak=(90, 90, 96), leg=(90, 90, 96), deco=deco_ripper)
 chicken('wise', (226, 226, 236), (200, 200, 216), wattle=(240, 240, 245), deco=deco_wise)
 chicken('box', (172, 128, 78), (130, 92, 52), deco=deco_box)
+chicken('farmer', (210, 190, 140), (160, 130, 80), wattle=(90, 130, 60), deco=deco_farmer)
 
 
 def item_phone():
@@ -130,6 +136,26 @@ def item_phone():
     fill(px, 6, 13, 4, 1, (20, 20, 24))
     fill(px, 7, 4, 2, 2, (255, 235, 120))
     write_png(os.path.join(ITM, 'bob_phone.png'), 16, 16, px)
+
+
+def item_injection():
+    px = [[(0, 0, 0, 0)] * 16 for _ in range(16)]
+    fill(px, 6, 2, 4, 7, (210, 225, 235))
+    fill(px, 7, 3, 2, 5, (200, 60, 70))
+    fill(px, 6, 1, 4, 1, (150, 150, 150))
+    fill(px, 7, 9, 2, 3, (150, 150, 150))
+    fill(px, 6, 12, 1, 3, (120, 120, 120))
+    write_png(os.path.join(ITM, 'bob_injection.png'), 16, 16, px)
+
+
+def item_book():
+    px = [[(0, 0, 0, 0)] * 16 for _ in range(16)]
+    fill(px, 2, 2, 12, 12, (150, 95, 50))
+    fill(px, 3, 3, 10, 10, (235, 220, 190))
+    fill(px, 5, 5, 6, 1, (90, 60, 30))
+    fill(px, 5, 7, 6, 1, (90, 60, 30))
+    fill(px, 5, 9, 4, 1, (90, 60, 30))
+    write_png(os.path.join(ITM, 'bob_book.png'), 16, 16, px)
 
 
 def item_axe():
@@ -171,4 +197,6 @@ def item_box():
 item_axe()
 item_box()
 item_phone()
+item_injection()
+item_book()
 print('textures generated in', ROOT)

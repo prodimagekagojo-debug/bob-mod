@@ -26,5 +26,13 @@
   "item.bobmod.wise_bob_spawn_egg": "Яйцо призыва: Мудрый боб",
   "entity.bobmod.box_bob": "Боб в коробке",
   "item.bobmod.box_bob_spawn_egg": "Яйцо призыва: Боб в коробке",
-  "item.bobmod.bob_phone": "Телефон Боба"
+  "item.bobmod.bob_phone": "Телефон Боба",
+  "entity.bobmod.rabid_bob": "Бешеный боб",
+  "entity.bobmod.farmer_bob": "Боб фармер",
+  "item.bobmod.rabid_bob_spawn_egg": "Яйцо призыва: Бешеный боб",
+  "item.bobmod.farmer_bob_spawn_egg": "Яйцо призыва: Боб фармер",
+  "item.bobmod.bob_injection": "Инъекция",
+  "item.bobmod.bob_book": "Книга Бобов",
+  "book.bobmod.locked": "??? (не найден)",
+  "book.bobmod.discovered": "Новое открытие: %s!"
 }

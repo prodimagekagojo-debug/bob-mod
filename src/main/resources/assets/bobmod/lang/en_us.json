@@ -26,5 +26,13 @@
   "item.bobmod.wise_bob_spawn_egg": "Spawn Wise Bob",
   "entity.bobmod.box_bob": "Bob in a Box",
   "item.bobmod.box_bob_spawn_egg": "Spawn Bob in a Box",
-  "item.bobmod.bob_phone": "Bob's Phone"
+  "item.bobmod.bob_phone": "Bob's Phone",
+  "entity.bobmod.rabid_bob": "Rabid Bob",
+  "entity.bobmod.farmer_bob": "Farmer Bob",
+  "item.bobmod.rabid_bob_spawn_egg": "Spawn Rabid Bob",
+  "item.bobmod.farmer_bob_spawn_egg": "Spawn Farmer Bob",
+  "item.bobmod.bob_injection": "Injection",
+  "item.bobmod.bob_book": "Book of Bobs",
+  "book.bobmod.locked": "??? (not found yet)",
+  "book.bobmod.discovered": "New discovery: %s!"
 }

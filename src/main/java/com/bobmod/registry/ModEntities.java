@@ -11,6 +11,8 @@ import com.bobmod.entity.HerabobEntity;
 import com.bobmod.entity.LiarBobEntity;
 import com.bobmod.entity.ManagerBobEntity;
 import com.bobmod.entity.MoleBobEntity;
+import com.bobmod.entity.RabidBobEntity;
+import com.bobmod.entity.FarmerBobEntity;
 import com.bobmod.entity.RipperBobEntity;
 import com.bobmod.entity.WiseBobEntity;
 import net.minecraft.world.entity.EntityType;
@@ -36,6 +38,8 @@ public class ModEntities {
     public static final RegistryObject<EntityType<RipperBobEntity>> RIPPER_BOB = reg("ripper_bob", RipperBobEntity::new, 0.42F, 0.74F, false);
     public static final RegistryObject<EntityType<WiseBobEntity>> WISE_BOB = reg("wise_bob", WiseBobEntity::new, 0.46F, 0.8F, false);
     public static final RegistryObject<EntityType<BobInBoxEntity>> BOX_BOB = reg("box_bob", BobInBoxEntity::new, 0.5F, 0.7F, false);
+    public static final RegistryObject<EntityType<RabidBobEntity>> RABID_BOB = reg("rabid_bob", RabidBobEntity::new, 0.4F, 0.7F, false);
+    public static final RegistryObject<EntityType<FarmerBobEntity>> FARMER_BOB = reg("farmer_bob", FarmerBobEntity::new, 0.4F, 0.7F, false);
 
     private static <T extends Mob> RegistryObject<EntityType<T>> reg(String name, EntityType.EntityFactory<T> factory,
                                                                      float w, float h, boolean fireImmune) {

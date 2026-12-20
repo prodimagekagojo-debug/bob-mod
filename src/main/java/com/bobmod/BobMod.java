@@ -1,6 +1,7 @@
 package com.bobmod;
 
 import com.bobmod.registry.ModEntities;
+import com.bobmod.registry.ModMenus;
 import com.bobmod.registry.ModItems;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -15,5 +16,6 @@ public class BobMod {
         ModEntities.ENTITIES.register(bus);
         ModItems.ITEMS.register(bus);
         ModItems.TABS.register(bus);
+        ModMenus.MENUS.register(bus);
     }
 }
