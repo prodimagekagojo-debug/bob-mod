@@ -6,7 +6,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterMenuScreensEvent;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import com.bobmod.registry.ModMenus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -36,7 +37,7 @@ public class ClientEvents {
     }
 
     @SubscribeEvent
-    public static void screens(RegisterMenuScreensEvent e) {
-        e.register(ModMenus.BOB_BOOK.get(), BobBookScreen::new);
+    public static void clientSetup(FMLClientSetupEvent e) {
+        e.enqueueWork(() -> MenuScreens.register(ModMenus.BOB_BOOK.get(), BobBookScreen::new));
     }
 }
