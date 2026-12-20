@@ -20,7 +20,7 @@ public class GuideBobEntity extends BobEntity {
     }
 
     @Override
-    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!this.level().isClientSide && player instanceof ServerPlayer sp) {
             sp.sendSystemMessage(Component.literal(BobStory.get(sp.serverLevel()).status()));
             return InteractionResult.CONSUME;
