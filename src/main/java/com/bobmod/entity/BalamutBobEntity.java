@@ -34,7 +34,7 @@ public class BalamutBobEntity extends BobEntity {
 
     /** Жуткий, почти беззвучный крик — обычный куриный звук, растянутый до питча 0.1. */
     @Override
-    protected float getVoicePitch() {
+    public float getVoicePitch() {
         return 0.1F;
     }
 
