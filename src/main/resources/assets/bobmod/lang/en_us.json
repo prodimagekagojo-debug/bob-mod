@@ -25,5 +25,6 @@
   "entity.bobmod.wise_bob": "Wise Bob",
   "item.bobmod.wise_bob_spawn_egg": "Spawn Wise Bob",
   "entity.bobmod.box_bob": "Bob in a Box",
-  "item.bobmod.box_bob_spawn_egg": "Spawn Bob in a Box"
+  "item.bobmod.box_bob_spawn_egg": "Spawn Bob in a Box",
+  "item.bobmod.bob_phone": "Bob's Phone"
 }

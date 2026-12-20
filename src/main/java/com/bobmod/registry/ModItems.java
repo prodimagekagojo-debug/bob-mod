@@ -2,6 +2,7 @@ package com.bobmod.registry;
 
 import com.bobmod.BobMod;
 import com.bobmod.item.BobInBoxItem;
+import com.bobmod.item.BobPhoneItem;
 import com.bobmod.item.PrisekatelAxeItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -24,6 +25,8 @@ public class ModItems {
             () -> new PrisekatelAxeItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> BOB_IN_BOX = ITEMS.register("bob_in_box",
             () -> new BobInBoxItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BOB_PHONE = ITEMS.register("bob_phone",
+            () -> new BobPhoneItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> BOB_EGG = egg("bob", ModEntities.BOB, 0xF5EBD2, 0xD83A34);
     public static final RegistryObject<Item> BALAMUT_EGG = egg("balamut_bob", ModEntities.BALAMUT_BOB, 0xF5EBD2, 0x9A1B1B);

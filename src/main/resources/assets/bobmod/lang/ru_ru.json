@@ -25,5 +25,6 @@
   "entity.bobmod.wise_bob": "Мудрый боб",
   "item.bobmod.wise_bob_spawn_egg": "Яйцо призыва: Мудрый боб",
   "entity.bobmod.box_bob": "Боб в коробке",
-  "item.bobmod.box_bob_spawn_egg": "Яйцо призыва: Боб в коробке"
+  "item.bobmod.box_bob_spawn_egg": "Яйцо призыва: Боб в коробке",
+  "item.bobmod.bob_phone": "Телефон Боба"
 }

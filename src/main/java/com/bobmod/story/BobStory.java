@@ -65,6 +65,10 @@ public class BobStory extends SavedData {
         return "Стадия сюжета Бобов: " + stage + (started ? " (идёт)" : " (не начат)");
     }
 
+    public int stage() {
+        return this.stage;
+    }
+
     public void setStage(int n) {
         this.stage = n;
         setDirty();
@@ -83,7 +87,9 @@ public class BobStory extends SavedData {
         setDirty();
         spawnNear(sl, p, ModEntities.WISE_BOB.get());
         spawnNear(sl, p, ModEntities.GUIDE_BOB.get());
-        p.sendSystemMessage(Component.literal("История Бобов начинается."));
+        p.sendSystemMessage(BobDialogue.guide(pick(sl, BobDialogue.GUIDE_INTRO)));
+        p.sendSystemMessage(BobDialogue.wise(pick(sl, BobDialogue.WISE_INTRO)));
+        p.sendSystemMessage(BobDialogue.guide(pick(sl, BobDialogue.GUIDE_WARN_BALAMUT)));
     }
 
     /** Ticked roughly once a second from ForgeEvents; reserved for future story pacing
@@ -112,7 +118,7 @@ public class BobStory extends SavedData {
             this.stage = 4;
             setDirty();
             spawnNear(sl, p, ModEntities.HERABOB.get());
-            p.sendSystemMessage(Component.literal("Херабоб пробуждается..."));
+            p.sendSystemMessage(BobDialogue.hera(pick(sl, BobDialogue.HERA_INTRO)));
         });
     }
 
@@ -139,7 +145,14 @@ public class BobStory extends SavedData {
 
     public void onBalamutTransformed(ServerLevel sl, BalamutBobEntity bal) {
         for (ServerPlayer p : sl.players()) {
-            p.sendSystemMessage(Component.literal("Где-то Боб баламут стал демоническим..."));
+            p.sendSystemMessage(BobDialogue.guide(pick(sl, BobDialogue.DEMONIC_WARN)));
+        }
+    }
+
+    public void onPhoneCall(ServerPlayer sp) {
+        if (this.stage < 1) {
+            this.stage = 1;
+            setDirty();
         }
     }
 
@@ -151,16 +164,16 @@ public class BobStory extends SavedData {
         int n = this.wrongCuts.merge(sp.getUUID(), 1, Integer::sum);
         setDirty();
         if (n == 2) {
-            sp.sendSystemMessage(Component.literal("Не тот боб! Заведующий спешит на помощь (2/3)."));
+            sp.sendSystemMessage(BobDialogue.guide(pick(sp.serverLevel(), BobDialogue.GUIDE_MISTAKE_2)));
             spawnNear(sp.serverLevel(), sp, ModEntities.MANAGER_BOB.get());
             return;
         }
         if (n < 3) {
-            sp.sendSystemMessage(Component.literal("Не тот боб! Ошибка " + n + "/3."));
+            sp.sendSystemMessage(BobDialogue.guide(pick(sp.serverLevel(), BobDialogue.GUIDE_MISTAKE_1)));
             return;
         }
         this.wrongCuts.put(sp.getUUID(), 0);
-        sp.sendSystemMessage(Component.literal("Три ошибки подряд — курятник не выдержал!"));
+        sp.sendSystemMessage(BobDialogue.guide(pick(sp.serverLevel(), BobDialogue.COOP_DESTROYED)));
         destroyCoop(sp.serverLevel(), bob.blockPosition());
     }
 
@@ -187,6 +200,10 @@ public class BobStory extends SavedData {
             b.hurtMarked = true;
         });
         sl.playSound(null, near, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
+    }
+
+    private static String pick(ServerLevel sl, java.util.List<String> lines) {
+        return lines.get(sl.random.nextInt(lines.size()));
     }
 
     private static void withAnyPlayer(ServerLevel sl, Consumer<ServerPlayer> action) {
