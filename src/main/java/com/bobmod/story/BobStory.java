@@ -1,6 +1,9 @@
 package com.bobmod.story;
 
 import com.bobmod.entity.BalamutBobEntity;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.AABB;
+import java.util.List;
 import com.bobmod.entity.BobEntity;
 import com.bobmod.entity.RipperBobEntity;
 import com.bobmod.registry.ModEntities;
@@ -92,9 +95,44 @@ public class BobStory extends SavedData {
         p.sendSystemMessage(BobDialogue.guide(pick(sl, BobDialogue.GUIDE_WARN_BALAMUT)));
     }
 
-    /** Ticked roughly once a second from ForgeEvents; reserved for future story pacing
-     *  (e.g. cooldowns) without needing a save-format change. */
+    /** Ticked roughly once a second from ForgeEvents. Watches for a finished coop (fence
+     *  + gate) with at least one plain Bob inside and, the first time it finds one,
+     *  randomly corrupts one of the Bobs into a Balamut Bob. */
     public void pass(ServerLevel sl) {
+        if (this.started) {
+            return;
+        }
+        for (ServerPlayer p : sl.players()) {
+            CoopScanner.Result coop = CoopScanner.scan(sl, p.blockPosition());
+            if (coop == null) {
+                continue;
+            }
+            AABB area = new AABB(coop.minX(), coop.y() - 1, coop.minZ(), coop.maxX() + 1, coop.y() + 3, coop.maxZ() + 1);
+            List<BobEntity> candidates = sl.getEntitiesOfClass(BobEntity.class, area,
+                    b -> !b.isBoss() && !(b instanceof BalamutBobEntity));
+            if (candidates.isEmpty()) {
+                continue;
+            }
+            this.started = true;
+            setDirty();
+            BobEntity victim = candidates.get(sl.random.nextInt(candidates.size()));
+            corruptIntoBalamut(sl, victim);
+            p.sendSystemMessage(BobDialogue.guide(pick(sl, BobDialogue.GUIDE_INTRO)));
+            p.sendSystemMessage(BobDialogue.guide(pick(sl, BobDialogue.GUIDE_WARN_BALAMUT)));
+            return;
+        }
+    }
+
+    private static void corruptIntoBalamut(ServerLevel sl, BobEntity victim) {
+        Entity bal = ModEntities.BALAMUT_BOB.get().create(sl);
+        if (bal == null) {
+            return;
+        }
+        bal.moveTo(victim.getX(), victim.getY(), victim.getZ(), victim.getYRot(), 0.0F);
+        sl.addFreshEntity(bal);
+        sl.sendParticles(ParticleTypes.SMOKE, victim.getX(), victim.getY() + 0.3D, victim.getZ(), 12, 0.2D, 0.2D, 0.2D, 0.01D);
+        sl.playSound(null, victim.blockPosition(), SoundEvents.CHICKEN_HURT, SoundSource.NEUTRAL, 1.0F, 0.1F);
+        victim.discard();
     }
 
     public void spawnBalamut(ServerLevel sl) {
