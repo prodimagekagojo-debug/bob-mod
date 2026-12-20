@@ -123,6 +123,15 @@ chicken('wise', (226, 226, 236), (200, 200, 216), wattle=(240, 240, 245), deco=d
 chicken('box', (172, 128, 78), (130, 92, 52), deco=deco_box)
 
 
+def item_phone():
+    px = [[(0, 0, 0, 0)] * 16 for _ in range(16)]
+    fill(px, 4, 1, 8, 14, (40, 40, 46))
+    fill(px, 5, 2, 6, 10, (120, 200, 230))
+    fill(px, 6, 13, 4, 1, (20, 20, 24))
+    fill(px, 7, 4, 2, 2, (255, 235, 120))
+    write_png(os.path.join(ITM, 'bob_phone.png'), 16, 16, px)
+
+
 def item_axe():
     px = [[(0, 0, 0, 0)] * 16 for _ in range(16)]
     for i in range(10):
@@ -161,4 +170,5 @@ def item_box():
 
 item_axe()
 item_box()
+item_phone()
 print('textures generated in', ROOT)
