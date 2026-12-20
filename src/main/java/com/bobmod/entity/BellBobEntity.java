@@ -21,7 +21,7 @@ public class BellBobEntity extends BobEntity {
     }
 
     @Override
-    protected int getAmbientSoundInterval() {
+    public int getAmbientSoundInterval() {
         return 100;
     }
 }
