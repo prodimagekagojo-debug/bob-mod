@@ -40,7 +40,7 @@ public class ModEvents {
         e.put(ModEntities.WISE_BOB.get(), Chicken.createAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0D).add(Attributes.MOVEMENT_SPEED, 0.15D).build());
         e.put(ModEntities.DEMONIC_BOB.get(), BossBobEntity.bossAttributes(60.0D, 6.0D, 0.30D).build());
-        e.put(ModEntities.HERABOB.get(), BossBobEntity.bossAttributes(220.0D, 10.0D, 0.33D).build());
+        e.put(ModEntities.HERABOB.get(), BossBobEntity.bossAttributes(600.0D, 14.0D, 0.33D).build());
         e.put(ModEntities.RABID_BOB.get(), rabid);
         e.put(ModEntities.FARMER_BOB.get(), farmer);
     }

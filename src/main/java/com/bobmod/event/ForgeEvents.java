@@ -24,6 +24,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import com.bobmod.entity.HerabobEntity;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -132,6 +134,20 @@ public class ForgeEvents {
             action.run(sl, p, BobStory.get(sl));
             return 1;
         });
+    }
+
+    /** Эпилог: ХЕРАБОБ побеждён - история завершена, мудрый боб и путеводитель подводят итог. */
+    @SubscribeEvent
+    public static void onBossDeath(LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof HerabobEntity) || !(e.getEntity().level() instanceof ServerLevel sl)) {
+            return;
+        }
+        for (ServerPlayer p : sl.players()) {
+            for (String line : BobDialogue.EPILOGUE) {
+                p.sendSystemMessage(BobDialogue.guide(line));
+            }
+        }
+        BobStory.get(sl).setStage(5);
     }
 
     @SubscribeEvent

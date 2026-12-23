@@ -71,6 +71,14 @@ public class BalamutBobEntity extends BobEntity {
         }
     }
 
+    public void calmDown() {
+        if (this.transformed) {
+            return;
+        }
+        this.alpha = false;
+        this.corruptionAge = Math.max(0, this.corruptionAge - ALPHA_WARNING_TICKS / 2);
+    }
+
     /** Turns into the Demonic Bob, whether because the player struck an alpha Balamut
      *  Bob or because nobody struck it in time. */
     public void forceTransform() {

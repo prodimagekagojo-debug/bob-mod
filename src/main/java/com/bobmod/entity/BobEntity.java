@@ -4,6 +4,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /**
@@ -11,8 +12,30 @@ import net.minecraft.world.level.Level;
  * Also the shared base class for every other Bob variant.
  */
 public class BobEntity extends Chicken {
+    private Player calledBy;
+    private int calledTicks = 0;
+
     public BobEntity(EntityType<? extends Chicken> type, Level level) {
         super(type, level);
+    }
+
+    public void obey(Player player) {
+        this.calledBy = player;
+        this.calledTicks = 140;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (this.level().isClientSide || calledTicks <= 0 || calledBy == null || calledBy.isRemoved()) {
+            return;
+        }
+        calledTicks--;
+        if (this.distanceToSqr(calledBy) > 2.5D) {
+            this.getNavigation().moveTo(calledBy, 1.15D);
+        } else {
+            calledTicks = 0;
+        }
     }
 
     /** Boss Bobs fight normally; the Prisekatel axe's cut-logic never applies to them. */

@@ -42,20 +42,63 @@ def box(px, u, v, w, h, d, col, rnd, jitter):
     fill(px, u, v, 2 * d + 2 * w, d + h, col, rnd, jitter)
 
 
+def shade_bottom(px, x0, y0, w, h, amount=22):
+    rows = max(1, h // 3)
+    for y in range(y0 + h - rows, y0 + h):
+        for x in range(x0, x0 + w):
+            if 0 <= y < len(px) and 0 <= x < len(px[0]) and px[y][x][3] > 0:
+                r, g, b, a = px[y][x]
+                px[y][x] = (clamp(r - amount), clamp(g - amount), clamp(b - amount), a)
+
+
+def outline(px, color=(12, 10, 10, 255)):
+    h, w = len(px), len(px[0])
+    edits = []
+    for y in range(h):
+        for x in range(w):
+            if px[y][x][3] != 0:
+                continue
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < w and 0 <= ny < h and px[ny][nx][3] != 0:
+                    edits.append((x, y))
+                    break
+    for x, y in edits:
+        px[y][x] = color
+
+
 def chicken(name, body, accent, beak=(235, 165, 35), wattle=(205, 40, 40), leg=(235, 165, 35),
-            eye=(8, 8, 8), deco=None):
+            eye=(10, 10, 10), comb=None, deco=None):
     rnd = random.Random(name)
     px = [[(0, 0, 0, 0)] * 64 for _ in range(32)]
-    box(px, 0, 0, 4, 6, 3, body, rnd, 6)
-    box(px, 14, 0, 4, 2, 2, beak, rnd, 4)
-    box(px, 14, 4, 2, 2, 2, wattle, rnd, 4)
-    box(px, 0, 9, 6, 8, 6, body, rnd, 6)
-    box(px, 26, 0, 3, 5, 3, leg, rnd, 4)
-    box(px, 24, 13, 1, 4, 6, accent, rnd, 6)
-    px[5][3] = (eye[0], eye[1], eye[2], 255)
-    px[5][6] = (eye[0], eye[1], eye[2], 255)
+    box(px, 0, 0, 4, 6, 3, body, rnd, 5)
+    box(px, 14, 0, 4, 2, 2, beak, rnd, 3)
+    box(px, 14, 4, 2, 2, 2, wattle, rnd, 3)
+    box(px, 0, 9, 6, 8, 6, body, rnd, 5)
+    box(px, 26, 0, 3, 5, 3, leg, rnd, 3)
+    box(px, 24, 13, 1, 4, 6, accent, rnd, 5)
+
+    # Two-tone shading so the body/wings read as something other than a flat block.
+    shade_bottom(px, 0, 9, 6, 8, amount=22)
+    shade_bottom(px, 0, 0, 4, 6, amount=14)
+    dark_wing = tuple(clamp(c - 35) for c in body)
+    fill(px, 1, 11, 3, 4, dark_wing, rnd, 5)
+
+    # Small comb on the head; species can override with their own color or disable it.
+    comb_col = comb if comb is not None else (200, 35, 35)
+    if comb_col is not False:
+        fill(px, 2, 0, 2, 1, comb_col)
+        fill(px, 1, 0, 1, 1, tuple(clamp(c - 25) for c in comb_col))
+
+    # White-backed eyes read far better at mob scale than a single flat pixel.
+    for ex in (3, 6):
+        px[4][ex] = (250, 250, 250, 255)
+        px[5][ex] = (eye[0], eye[1], eye[2], 255)
+
     if deco:
         deco(px)
+
+    outline(px)
     write_png(os.path.join(ENT, name + '.png'), 64, 32, px)
 
 
@@ -120,9 +163,9 @@ chicken('bob', (245, 235, 210), (228, 218, 188))
 chicken('mole', (125, 88, 58), (95, 62, 40), wattle=(60, 40, 30), deco=deco_mole)
 chicken('manager', (150, 152, 165), (110, 112, 125), deco=deco_manager)
 chicken('guide', (150, 200, 240), (235, 245, 255), deco=deco_guide)
-chicken('demonic', (115, 20, 25), (30, 8, 8), beak=(60, 20, 20), wattle=(255, 90, 0), leg=(60, 20, 20), deco=deco_demonic)
+chicken('demonic', (115, 20, 25), (30, 8, 8), beak=(60, 20, 20), wattle=(255, 90, 0), leg=(60, 20, 20), comb=(20, 5, 5), deco=deco_demonic)
 chicken('bell', (240, 200, 60), (220, 175, 40), deco=deco_bell)
-chicken('hera', (14, 14, 18), (6, 6, 8), beak=(40, 40, 46), wattle=(20, 20, 24), leg=(30, 30, 34), deco=deco_hera)
+chicken('hera', (14, 14, 18), (6, 6, 8), beak=(40, 40, 46), wattle=(20, 20, 24), leg=(30, 30, 34), comb=False, deco=deco_hera)
 chicken('ripper', (62, 62, 68), (35, 35, 40), beak=(90, 90, 96), leg=(90, 90, 96), deco=deco_ripper)
 chicken('wise', (226, 226, 236), (200, 200, 216), wattle=(240, 240, 245), deco=deco_wise)
 chicken('box', (172, 128, 78), (130, 92, 52), deco=deco_box)

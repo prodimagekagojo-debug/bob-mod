@@ -21,8 +21,9 @@ public class WiseBobEntity extends BobEntity {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!this.level().isClientSide && player instanceof ServerPlayer sp) {
-            BobStory story = BobStory.get(sp.serverLevel());
-            sp.sendSystemMessage(Component.literal("Мудрый боб кивает: " + story.status()));
+            java.util.List<String> lore = com.bobmod.story.BobDialogue.WISE_LORE;
+            String line = lore.get(sp.serverLevel().random.nextInt(lore.size()));
+            sp.sendSystemMessage(com.bobmod.story.BobDialogue.wise(line));
             return InteractionResult.CONSUME;
         }
         return super.mobInteract(player, hand);
